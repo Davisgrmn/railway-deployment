@@ -1,13 +1,21 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'db')}">
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Database | Java on Railway</title>
+    <link rel="stylesheet" href="/database.css">
+</head>
 <body>
-
-<div class="container">
-    <h1>Database Output</h1>
-    <ul th:each="record : ${records}">
-        <li th:text="${record}"/>
-    </ul>
-</div>
-
+<main>
+    <nav><strong>Java on Railway</strong><a href="/database">Database</a><a href="/dbinput">Add a string</a></nav>
+    <h1>Timestamps and strings</h1>
+    <p>Each visit saves a new timestamp and a random 20-character string in PostgreSQL, then displays all saved records.</p>
+    <p class="summary"><strong th:text="${#lists.size(records)}">0</strong> saved records · newest first</p>
+    <table>
+        <thead><tr><th>Timestamp (UTC)</th><th>Random string / submitted value</th></tr></thead>
+        <tbody><tr th:each="record : ${records}"><td th:text="${record.timestamp}"></td><td th:text="${record.value}"></td></tr></tbody>
+    </table>
+</main>
 </body>
 </html>

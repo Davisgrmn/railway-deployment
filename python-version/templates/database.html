@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Database | Python on Railway</title>
+    <style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17253b;font:17px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:30px auto;padding:28px 36px;background:white;border:1px solid #dde3ed;border-radius:12px}nav{display:flex;gap:28px;align-items:center;border-bottom:1px solid #dde3ed;padding-bottom:20px}nav strong{margin-right:auto}a{color:#205cbb}h1{font-size:32px;margin:24px 0 8px}p{margin:10px 0 18px}.summary{color:#53627b}table{border-collapse:collapse;width:100%;text-align:left}th{background:#eaf0fa}td,th{padding:9px 16px;border:1px solid #dde3ed}td{font:16px/1.6 ui-monospace,monospace}label{display:block;font-weight:600}input{display:block;width:100%;padding:12px;margin:8px 0 16px;font:inherit;border:1px solid #aab7c9;border-radius:5px}button{padding:12px 18px;background:#205cbb;color:white;border:0;border-radius:5px;font:inherit;cursor:pointer}.error{color:#a51c30}@media(max-width:700px){main{margin:10px;padding:16px}nav{gap:16px}td,th{padding:8px;font-size:13px}}</style>
+</head>
+<body>
+<main>
+    <nav><strong>Python on Railway</strong><a href="/database">Database</a></nav>
+    <h1>Timestamps and strings</h1>
+    <p>Each visit saves a new timestamp and a random 20-character string in PostgreSQL, then displays all saved records.</p>
+    <p class="summary"><strong>{{ records|length }}</strong> saved records · newest first</p>
+    <table>
+        <thead><tr><th>Timestamp (UTC)</th><th>Random string / submitted value</th></tr></thead>
+        <tbody>{% for timestamp, value in records %}<tr><td>{{ timestamp }}</td><td>{{ value }}</td></tr>{% endfor %}</tbody>
+    </table>
+</main>
+</body>
+</html>

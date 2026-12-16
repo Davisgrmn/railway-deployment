@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add a string | Java on Railway</title>
+    <link rel="stylesheet" href="/database.css">
+</head>
+<body>
+<main>
+    <nav><strong>Java on Railway</strong><a href="/database">Database</a><a href="/dbinput">Add a string</a></nav>
+    <h1>Add a string</h1>
+    <p>Your string is saved alongside a timestamp in the same PostgreSQL table as the generated strings.</p>
+    <p role="alert" class="error" th:if="${error}" th:text="${error}"></p>
+    <form method="post" action="/dbinput">
+        <label for="value">String (up to 50 characters)</label>
+        <input id="value" name="value" maxlength="50" required autocomplete="off">
+        <button type="submit">Save and view database</button>
+    </form>
+</main>
+</body>
+</html>
